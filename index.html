@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sayonara | In One Frame</title>
+    <meta name="description" content="Sayonara - Ketidaksengajaan yang berakhir meninggalkan kisah. A nostalgic memory website.">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Caveat:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        hand: ['Caveat', 'cursive'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-black overflow-hidden h-screen w-screen flex items-center justify-center">
+
+    <!-- Blurred Background Grid -->
+    <div class="fixed inset-0 z-0 overflow-hidden blurred-bg opacity-40">
+        <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-0.5 h-full w-full" id="bg-grid">
+            <!-- Images will be loaded dynamically or statically -->
+            <img src="images/bg-1.jpeg" class="w-full h-full object-cover grayscale" alt="" loading="lazy">
+            <img src="images/bg-2.jpeg" class="w-full h-full object-cover grayscale" alt="" loading="lazy">
+            <img src="images/bg-3.jpeg" class="w-full h-full object-cover grayscale" alt="" loading="lazy">
+            <img src="images/bg-4.jpeg" class="w-full h-full object-cover grayscale" alt="" loading="lazy">
+            <img src="images/bg-5.jpeg" class="w-full h-full object-cover grayscale" alt="" loading="lazy">
+            <img src="images/bg-6.jpeg" class="w-full h-full object-cover grayscale" alt="" loading="lazy">
+            <img src="images/bg-7.jpeg" class="w-full h-full object-cover grayscale" alt="" loading="lazy">
+            <img src="images/bg-8.jpeg" class="w-full h-full object-cover grayscale" alt="" loading="lazy">
+            <img src="images/bg-9.jpeg" class="w-full h-full object-cover grayscale" alt="" loading="lazy">
+            <img src="images/bg-10.jpeg" class="w-full h-full object-cover grayscale" alt="" loading="lazy">
+            <img src="images/bg-11.jpeg" class="w-full h-full object-cover grayscale" alt="" loading="lazy">
+            <img src="images/bg-12.jpeg" class="w-full h-full object-cover grayscale" alt="" loading="lazy">
+            <img src="images/bg-13.jpeg" class="w-full h-full object-cover grayscale" alt="" loading="lazy">
+            <img src="images/bg-14.jpeg" class="w-full h-full object-cover grayscale" alt="" loading="lazy">
+            <img src="images/bg-15.jpeg" class="w-full h-full object-cover grayscale" alt="" loading="lazy">
+            <img src="images/bg-16.jpeg" class="w-full h-full object-cover grayscale" alt="" loading="lazy">
+        </div>
+    </div>
+
+    <!-- Centered Main Content -->
+    <div class="relative z-10 w-full max-w-[90%] sm:max-w-sm md:max-w-md lg:max-w-lg px-4 animate-fade-in text-center">
+        <div class="main-card floating bg-white/90 p-3 sm:p-4 md:p-5 rounded-2xl sm:rounded-3xl shadow-2xl space-y-3 sm:space-y-4 backdrop-blur-sm border border-white/20">
+            <!-- Main Memory Image -->
+            <div class="w-full aspect-[9/16] overflow-hidden rounded-lg bg-gray-100">
+                <img id="main-image" src="images/main-photo.png" class="w-full h-full object-cover" alt="Main Memory">
+            </div>
+            <div class="py-2 sm:py-4 space-y-1 sm:space-y-2">
+                <h1 class="font-serif text-2xl sm:text-3xl md:text-4xl text-gray-800">Sayonara</h1>
+                <p class="font-hand text-xl sm:text-2xl text-gray-500 italic">"Ketidaksengajaan yang berakhir meninggalkan kisah"</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Minimalist Audio Controls -->
+    <div class="fixed bottom-6 left-6 sm:bottom-10 sm:left-10 z-20">
+        <button id="audio-toggle"
+            class="p-3 sm:p-4 bg-white/10 backdrop-blur-md rounded-full text-white hover:bg-white/20 transition-all border border-white/20 group"
+            aria-label="Toggle audio">
+            <svg id="music-playing" class="w-5 h-5 sm:w-6 sm:h-6 animate-pulse hidden" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M18 3a1 1 0 00-1.196-.98l-10 2A1 1 0 006 5v9.13a4.5 4.5 0 102 3.87V7.951l8-1.6V12.13a4.5 4.5 0 102 3.87V3z"></path>
+            </svg>
+            <svg id="music-muted" class="w-5 h-5 sm:w-6 sm:h-6" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                    d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.983 5.983 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.983 3.983 0 0013 10a3.983 3.983 0 00-1.172-2.828a1 1 0 010-1.415z"
+                    clip-rule="evenodd"></path>
+            </svg>
+        </button>
+        <span class="audio-hint font-hand text-white/60 text-lg sm:text-xl ml-3 hidden sm:inline-block">Klik untuk musik</span>
+    </div>
+
+    <!-- Audio Element -->
+    <audio id="bg-audio" loop preload="auto">
+        <source src="audio/sayonara.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
