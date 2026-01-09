@@ -52,6 +52,23 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     if (toggleBtn && audio) {
+        // Try autoplay immediately on page load
+        const tryAutoplay = () => {
+            audio.play().then(() => {
+                isPlaying = true;
+                updateAudioUI(true);
+                console.log("Autoplay successful!");
+            }).catch(err => {
+                console.log("Autoplay blocked by browser. Will play on first interaction.");
+                // Add listeners only if autoplay failed
+                document.addEventListener('click', startAudioOnInteraction, { once: true });
+                document.addEventListener('touchstart', startAudioOnInteraction, { once: true });
+            });
+        };
+
+        // Try autoplay when page loads
+        tryAutoplay();
+
         // Add click listener to toggle button
         toggleBtn.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -64,10 +81,6 @@ document.addEventListener('DOMContentLoaded', () => {
             e.stopPropagation();
             toggleAudio();
         });
-
-        // Try autoplay on first interaction (for mobile browsers)
-        document.addEventListener('click', startAudioOnInteraction);
-        document.addEventListener('touchstart', startAudioOnInteraction);
     }
 
     // Initial Card Animation
