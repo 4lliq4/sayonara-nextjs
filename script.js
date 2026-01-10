@@ -1,95 +1,48 @@
-// Sayonara In One Frame - Interactive Experience
+// Sayonara In One Frame - Interactive Experience with Enter Screen
 
 document.addEventListener('DOMContentLoaded', () => {
     const audio = document.getElementById('bg-audio');
-    const toggleBtn = document.getElementById('audio-toggle');
-    const playingIcon = document.getElementById('music-playing');
-    const mutedIcon = document.getElementById('music-muted');
+    const enterOverlay = document.getElementById('enter-overlay');
+    const mainContent = document.getElementById('main-content');
     const mainCard = document.querySelector('.main-card');
-    const audioHint = document.querySelector('.audio-hint');
 
-    let isPlaying = false;
-
-    // Audio Toggle Logic
-    const updateAudioUI = (playing) => {
-        if (playing) {
-            playingIcon.classList.remove('hidden');
-            mutedIcon.classList.add('hidden');
-            if (audioHint) audioHint.classList.add('hidden');
-        } else {
-            playingIcon.classList.add('hidden');
-            mutedIcon.classList.remove('hidden');
-        }
-    };
-
-    const toggleAudio = () => {
-        if (isPlaying) {
-            audio.pause();
-            isPlaying = false;
-        } else {
+    // Enter overlay click - start audio and show content
+    const enterSite = () => {
+        // Play audio
+        if (audio) {
             audio.play().then(() => {
-                isPlaying = true;
+                console.log("Audio playing!");
             }).catch(err => {
-                console.log("Audio playback failed:", err);
+                console.log("Audio failed:", err);
             });
         }
-        updateAudioUI(isPlaying);
-    };
 
-    // Try to autoplay on first user interaction
-    const startAudioOnInteraction = () => {
-        if (!isPlaying) {
-            audio.play().then(() => {
-                isPlaying = true;
-                updateAudioUI(true);
-                // Remove listeners after successful play
-                document.removeEventListener('click', startAudioOnInteraction);
-                document.removeEventListener('touchstart', startAudioOnInteraction);
-            }).catch(err => {
-                console.log("Autoplay prevented. Click audio button to play.");
-            });
-        }
-    };
+        // Fade out overlay
+        enterOverlay.style.transition = 'opacity 0.8s ease, visibility 0.8s ease';
+        enterOverlay.style.opacity = '0';
+        enterOverlay.style.visibility = 'hidden';
 
-    if (toggleBtn && audio) {
-        // Try autoplay immediately on page load
-        const tryAutoplay = () => {
-            audio.play().then(() => {
-                isPlaying = true;
-                updateAudioUI(true);
-                console.log("Autoplay successful!");
-            }).catch(err => {
-                console.log("Autoplay blocked by browser. Will play on first interaction.");
-                // Add listeners only if autoplay failed
-                document.addEventListener('click', startAudioOnInteraction, { once: true });
-                document.addEventListener('touchstart', startAudioOnInteraction, { once: true });
-            });
-        };
-
-        // Try autoplay when page loads
-        tryAutoplay();
-
-        // Add click listener to toggle button
-        toggleBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            toggleAudio();
-        });
-
-        // Add touch support
-        toggleBtn.addEventListener('touchend', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            toggleAudio();
-        });
-    }
-
-    // Initial Card Animation
-    if (mainCard) {
-        mainCard.style.opacity = '0';
+        // Show main content with animation
         setTimeout(() => {
-            mainCard.style.opacity = '1';
-            mainCard.classList.add('animate-fade-in');
-        }, 200);
+            mainContent.style.transition = 'opacity 1s ease, visibility 1s ease';
+            mainContent.style.opacity = '1';
+            mainContent.style.visibility = 'visible';
+            mainContent.classList.add('animate-fade-in');
+        }, 300);
+
+        // Remove overlay from DOM after animation
+        setTimeout(() => {
+            enterOverlay.remove();
+        }, 1000);
+    };
+
+    // Listen for click/touch on overlay
+    if (enterOverlay) {
+        enterOverlay.addEventListener('click', enterSite);
+        enterOverlay.addEventListener('touchend', (e) => {
+            e.preventDefault();
+            enterSite();
+        });
     }
 
     // Subtle background parallax movement on mouse move (desktop only)
@@ -112,13 +65,4 @@ document.addEventListener('DOMContentLoaded', () => {
             window.scrollTo(0, 0);
         }, 100);
     });
-
-    // Preload main image
-    const mainImage = document.getElementById('main-image');
-    if (mainImage) {
-        mainImage.classList.add('loading');
-        mainImage.addEventListener('load', () => {
-            mainImage.classList.remove('loading');
-        });
-    }
 });
